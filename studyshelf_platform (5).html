@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StudyShelf | Areeb Imran</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 Arial,sans-serif;background:#f3f6fb;color:#17243a}
+header{background:linear-gradient(120deg,#102447,#176b87);color:white;padding:24px max(20px,calc((100% - 1050px)/2))}
+nav a{color:white;margin-right:18px;text-decoration:none}.hero{padding:48px 0 34px}.hero h1{font-size:clamp(2rem,5vw,3.2rem);margin:8px 0}.hero p{max-width:650px}
+main{max-width:1050px;margin:28px auto;padding:0 18px}section{background:white;border:1px solid #e1e8f0;border-radius:15px;padding:22px;margin:20px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:16px}.card{border:1px solid #e1e8f0;border-radius:13px;padding:18px;display:flex;flex-direction:column}
+.cover{background:linear-gradient(135deg,#dbeafe,#ccfbf1);border-radius:10px;padding:18px;text-align:center;font-size:2rem}
+.pill{display:inline-block;background:#dbeafe;color:#1e40af;border-radius:30px;padding:4px 10px;font-size:.8rem;margin-top:12px}
+p,.muted{color:#64748b}.price{font-weight:bold;font-size:1.2rem;margin:10px 0}
+button{border:0;border-radius:9px;padding:11px 15px;background:#2563eb;color:white;font-weight:bold;cursor:pointer;margin-top:auto}
+button:disabled{opacity:.45;cursor:not-allowed}.remove{background:#e8eef8;color:#17365e;margin:4px}
+input,select{padding:11px;border:1px solid #ccd6e2;border-radius:9px;font:inherit}#search{min-width:200px;flex:1}.tools{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.notice{background:#fff7e6;border-left:4px solid #e6a23c;padding:14px;border-radius:8px;color:#604719}
+footer{background:#102447;color:#dbeafe;text-align:center;padding:25px}
+</style></head>
+<body>
+<header><div><strong style="font-size:1.35rem">Study<span style="color:#7dd3fc">Shelf</span></strong>
+<nav style="float:right"><a href="#store">Shop</a><a href="#cart">Cart (<span id="count">0</span>)</a><a href="#about">About</a></nav></div>
+<div class="hero"><span class="pill">STUDY SMART • LEARN BETTER</span><h1>Study Notes & PDFs</h1>
+<p>Simple, student-friendly revision material by Areeb Imran. Browse study guides and build your learning library.</p><a href="#store"><button>Explore notes</button></a></div></header>
+<main>
+<section id="store"><h2>Study resources</h2><p>Sample catalogue — replace these listings with your own original PDFs before publishing.</p>
+<div class="tools"><input id="search" placeholder="Search notes..." aria-label="Search notes"><select id="subject"><option value="all">All subjects</option><option>Physics</option><option>Chemistry</option><option>Mathematics</option><option>Computer Science</option></select></div>
+<div class="grid" id="products"></div></section>
+<section id="cart"><h2>Your cart</h2><p id="empty">Your cart is empty.</p><ul id="items"></ul><p><b>Demo total: Rs. <span id="total">0</span></b></p><button id="order" disabled>Prepare order summary</button><p class="muted">This demo does not collect payments or send orders. A parent/guardian should supervise real accounts, customer communication and payment arrangements.</p><div id="summary" class="notice" hidden></div></section>
+<section><h2>How it works</h2><div class="grid"><div><h3>1. Choose a PDF</h3><p>Browse subjects and add a resource to your cart.</p></div><div><h3>2. Review</h3><p>Check the items and sample total before ordering.</p></div><div><h3>3. Safe checkout</h3><p>A parent or guardian should manage any real store and payment setup.</p></div></div></section>
+<section id="about"><h2>About StudyShelf</h2><p>StudyShelf is a student learning-resource project by <b>Areeb Imran</b>, sharing clear, original notes and revision PDFs.</p>
+<div class="notice"><b>Important:</b> These are sample listings, not real products for sale. Only share material you created or have permission to sell. Do not upload copyrighted textbooks, paid academy notes, or another person's work without permission. Online income is not guaranteed. Do not publish personal contact details or identity documents.</div></section>
+</main><footer>© 2026 StudyShelf · A learning project by Areeb Imran</footer>
+<script>
+const data=[
+{id:1,t:"Class 9 Physics — Work & Energy",s:"Physics",d:"Work, kinetic energy, potential energy and power revision guide.",p:150,i:"⚡"},
+{id:2,t:"Class 9 Chemistry — Periodic Table",s:"Chemistry",d:"Groups, periods, blocks and periodic trends in simple language.",p:150,i:"🧪"},
+{id:3,t:"Class 9 Mathematics — Sets",s:"Mathematics",d:"Definitions, worked examples and practice questions on sets.",p:120,i:"➗"},
+{id:4,t:"Computer Science — Basics",s:"Computer Science",d:"Introductory notes on computer systems and programming.",p:150,i:"💻"}];
+let cart=[];
+function draw(){let q=document.getElementById('search').value.toLowerCase(),s=document.getElementById('subject').value;
+let shown=data.filter(x=>(s==='all'||x.s===s)&&(x.t+x.d+x.s).toLowerCase().includes(q));
+document.getElementById('products').innerHTML=shown.length?shown.map(x=>`<article class="card"><div class="cover">${x.i}</div><span class="pill">Class 9 · ${x.s}</span><h3>${x.t}</h3><p>${x.d}</p><small class="muted">Digital PDF · Sample listing</small><div class="price">Rs. ${x.p}</div><button onclick="add(${x.id})">Add to cart</button></article>`).join(''):'<p>No matching notes found.</p>';
+let chosen=data.filter(x=>cart.includes(x.id));document.getElementById('count').textContent=cart.length;
+document.getElementById('empty').hidden=chosen.length>0;document.getElementById('items').innerHTML=chosen.map(x=>`<li>${x.t} — Rs. ${x.p} <button class="remove" onclick="removeItem(${x.id})">Remove</button></li>`).join('');
+document.getElementById('total').textContent=chosen.reduce((a,x)=>a+x.p,0);document.getElementById('order').disabled=!chosen.length;document.getElementById('summary').hidden=true;}
+function add(id){if(!cart.includes(id))cart.push(id);draw()}function removeItem(id){cart=cart.filter(x=>x!==id);draw()}
+document.getElementById('search').addEventListener('input',draw);document.getElementById('subject').addEventListener('change',draw);
+document.getElementById('order').addEventListener('click',()=>{let c=data.filter(x=>cart.includes(x.id)),el=document.getElementById('summary');el.innerHTML='<b>Demo order summary</b><br>'+c.map(x=>x.t+' — Rs. '+x.p).join('<br>')+'<br><b>Total: Rs. '+c.reduce((a,x)=>a+x.p,0)+'</b><br><br>No order or payment has been sent. Ask a parent/guardian to help set up a safe real checkout.';el.hidden=false});
+draw();
+</script></body></html>
